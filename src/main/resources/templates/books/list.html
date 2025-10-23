@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Library</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<h1>Library</h1>
+<section>
+    <h2>Books</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Year</th>
+            <th>ISBN</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(books)}">
+            <td colspan="4">No books yet</td>
+        </tr>
+        <tr th:each="book : ${books}">
+            <td th:text="${book.title}"></td>
+            <td th:text="${book.author}"></td>
+            <td th:text="${book.publishedYear}"></td>
+            <td th:text="${book.isbn}"></td>
+        </tr>
+        </tbody>
+    </table>
+</section>
+<section>
+    <h2>Add a book</h2>
+    <form th:action="@{/books}" th:object="${form}" method="post">
+        <div>
+            <label for="title">Title</label>
+            <input id="title" type="text" th:field="*{title}">
+            <span th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+        </div>
+        <div>
+            <label for="author">Author</label>
+            <input id="author" type="text" th:field="*{author}">
+            <span th:if="${#fields.hasErrors('author')}" th:errors="*{author}"></span>
+        </div>
+        <div>
+            <label for="publishedYear">Published year</label>
+            <input id="publishedYear" type="number" th:field="*{publishedYear}">
+            <span th:if="${#fields.hasErrors('publishedYear')}" th:errors="*{publishedYear}"></span>
+        </div>
+        <div>
+            <label for="isbn">ISBN</label>
+            <input id="isbn" type="text" th:field="*{isbn}">
+        </div>
+        <button type="submit">Save</button>
+    </form>
+</section>
+</body>
+</html>
